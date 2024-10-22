@@ -1,0 +1,26 @@
+GET  {{baseUrl}}/api/skills?size=10&page=2
+
+###
+GET {{baseUrl}}/api/skills/1
+
+###
+
+POST {{baseUrl}}/api/skills
+Content-Type: application/json
+
+{
+    "name":"VUEJS"
+}
+
+###
+
+PUT  {{baseUrl}}/api/skills/1
+Content-Type: application/json
+
+{
+    "name":"JAVA EDITADO"
+}
+
+###
+
+DELETE  {{baseUrl}}/api/skills/3

@@ -1,0 +1,19 @@
+
+services:
+  db:
+    image: postgres:12.20-alpine3.20
+    env_file:
+      - .env
+    ports:
+      - "5433:5432" # Vincular a porta 5433 da máquina host com a 5432 do container
+    networks:
+      - "jobs-network"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+networks:
+  jobs-network:
+    driver: bridge
+
+volumes:
+  db_data:
