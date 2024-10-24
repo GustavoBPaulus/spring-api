@@ -13,8 +13,8 @@ Content-Type: application/json
     "description": "Java e Spring",
     "company": "Gerencie seu dinheiro",
     "location": "Remoto",
-    "type": "FULL_TIME",
-    "level": "MID_LEVEL",
+    "jobType": "FULL_TIME",
+    "jobLevel": "MID_LEVEL",
     "salary": 15000,
     "skills":[
         1,

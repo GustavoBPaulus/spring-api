@@ -1,5 +1,6 @@
 package br.com.skilslmanager.springapi.api.common.dtos;
 
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
@@ -7,7 +8,7 @@ import lombok.RequiredArgsConstructor;
 import java.time.LocalDateTime;
 @Data
 @Builder
-@RequiredArgsConstructor
+@AllArgsConstructor
 public class ErrorResponse {
 
     private String message;

@@ -1,5 +1,6 @@
 package br.com.skilslmanager.springapi.api.common.dtos;
 
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.RequiredArgsConstructor;
@@ -10,7 +11,7 @@ import java.util.Map;
 
 @Data
 @Builder
-@RequiredArgsConstructor
+@AllArgsConstructor
 public class ValidationErrorResponse {
 
     private String message;
