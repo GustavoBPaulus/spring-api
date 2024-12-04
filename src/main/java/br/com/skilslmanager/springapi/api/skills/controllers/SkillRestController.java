@@ -15,6 +15,7 @@ import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController //@RestController é a soma das anotações @Controller e @ResponseBody
@@ -44,6 +45,7 @@ public class SkillRestController {
     }
 
     @PostMapping
+    @PreAuthorize("hasAuthority('COMPANY')")
     @ResponseStatus(HttpStatus.CREATED)
     public EntityModel<SkillResponse> save(@Valid @RequestBody SkillRequest skillRequest) {
         var skill = skillMapper.toSkill(skillRequest);
@@ -54,6 +56,7 @@ public class SkillRestController {
 
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority('COMPANY')")
     public EntityModel<SkillResponse> update(@PathVariable Long id, @Valid @RequestBody SkillRequest skillRequest) {
         var skill = skillRepository.findById(id)
                 .orElseThrow(SkillNotFoundException::new);
@@ -65,6 +68,7 @@ public class SkillRestController {
 
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('COMPANY')")
     public ResponseEntity<?> delete(@PathVariable Long id) {
         var skill = skillRepository.findById(id)
                 .orElseThrow(SkillNotFoundException::new);

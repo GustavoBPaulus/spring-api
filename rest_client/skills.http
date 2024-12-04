@@ -7,7 +7,7 @@ GET {{baseUrl}}/api/skills/1
 
 POST {{baseUrl}}/api/skills
 Content-Type: application/json
-
+Authorization: Bearer token que pegar na rota de autenticação
 {
     "name":"VUEJS"
 }

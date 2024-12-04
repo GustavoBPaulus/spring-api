@@ -2,6 +2,7 @@ package br.com.skilslmanager.springapi.api.common.handlers;
 
 import br.com.skilslmanager.springapi.api.common.dtos.ErrorResponse;
 import br.com.skilslmanager.springapi.api.common.dtos.ValidationErrorResponse;
+import br.com.skilslmanager.springapi.core.exceptions.JwtServiceException;
 import br.com.skilslmanager.springapi.core.exceptions.ModelNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -36,5 +37,11 @@ public class ApiExceptionHandler {
                            ));
 
             return ValidationErrorResponse.builder().message("Validation Errors").errors(errors).build();
+    }
+
+    @ExceptionHandler(JwtServiceException.class)
+    @ResponseStatus(code = HttpStatus.UNAUTHORIZED)
+    public ErrorResponse handleJwtServiceException(JwtServiceException exception) {
+        return ErrorResponse.builder().message(exception.getLocalizedMessage()).build();
     }
 }
