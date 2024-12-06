@@ -17,7 +17,7 @@ public class AuthenticatedUser implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return AuthorityUtils.createAuthorityList(user.getName());
+        return AuthorityUtils.createAuthorityList(user.getRole().name());
     }
 
     @Override

@@ -16,6 +16,8 @@ public @interface SkillNameUnique {
 
     String message() default "this ${validatedValue} skill name is already in use";
 
+    Class<?>[] groups() default {};
+
     Class<? extends Payload>[] payload() default {};
 
 

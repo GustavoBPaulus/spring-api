@@ -29,9 +29,6 @@ public class Job {
     @Column(nullable = false)
     private String description;
 
-    @Column(nullable = false, length = 50)
-    private String company;
-
     @Column(nullable = false, length = 100)
     private String location;
 
@@ -48,4 +45,10 @@ public class Job {
 
     @ManyToMany
     private List<Skill> skills;
+
+    @ManyToOne(optional = false)
+    private User company;
+
+    @ManyToMany
+    private List<User> candidates;
 }

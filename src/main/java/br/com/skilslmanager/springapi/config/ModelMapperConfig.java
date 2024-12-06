@@ -1,6 +1,7 @@
 package br.com.skilslmanager.springapi.config;
 
 import br.com.skilslmanager.springapi.api.jobs.dtos.JobRequest;
+import br.com.skilslmanager.springapi.api.jobs.dtos.JobResponse;
 import br.com.skilslmanager.springapi.core.models.Job;
 import br.com.skilslmanager.springapi.core.models.Skill;
 import br.com.skilslmanager.springapi.core.repositories.SkillRepository;
@@ -26,6 +27,15 @@ public class ModelMapperConfig {
                     mapper
                             .using(converterFromLongListToSKillList())
                             .map(JobRequest :: getSkills, Job::setSkills);
+                }
+
+        );
+
+        TypeMap<Job, JobResponse> typeMapJobToJobResponse = modelMapper.createTypeMap(Job.class, JobResponse.class);
+        typeMapJobToJobResponse.addMappings(
+                mapper ->{
+                    mapper
+                            .map(src -> src.getCompany().getName(), JobResponse::setCompany);
                 }
 
         );

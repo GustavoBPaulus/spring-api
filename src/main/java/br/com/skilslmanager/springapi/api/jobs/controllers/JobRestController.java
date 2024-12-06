@@ -8,6 +8,7 @@ import br.com.skilslmanager.springapi.api.skills.assemblers.SkillAssembler;
 import br.com.skilslmanager.springapi.api.skills.dtos.SkillResponse;
 import br.com.skilslmanager.springapi.core.exceptions.JobNotFoundException;
 import br.com.skilslmanager.springapi.core.repositories.JobRepository;
+import br.com.skilslmanager.springapi.core.services.auth.AuthenticatedUser;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
@@ -16,7 +17,9 @@ import org.springframework.data.web.PagedResourcesAssembler;
 import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -52,8 +55,10 @@ public class JobRestController {
     @PostMapping
     @PreAuthorize("hasAuthority('COMPANY')")
     @ResponseStatus(code = HttpStatus.CREATED)
-    public EntityModel<JobResponse> save(@RequestBody @Valid JobRequest jobRequest) {
+    public EntityModel<JobResponse> save(@RequestBody @Valid JobRequest jobRequest, Authentication authentication) {
         var job = jobMapper.toJob(jobRequest);
+        var authenticatedUser = (AuthenticatedUser)authentication.getPrincipal();
+        job.setCompany(authenticatedUser.getUser());
         job = jobRepository.save(job);
         var jobResponse =  jobMapper.toJobResponse(job);
         return jobAssembler.toModel(jobResponse);
@@ -65,7 +70,7 @@ public class JobRestController {
         var job = jobRepository.findById(id)
                 .orElseThrow(JobNotFoundException :: new);
         var jobData = jobMapper.toJob(jobRequest);
-        BeanUtils.copyProperties(jobData, job, "id");
+        BeanUtils.copyProperties(jobData, job, "id", "company", "candidates");
        job =   jobRepository.save(job);
        var jobResponse = jobMapper.toJobResponse(job);
         return jobAssembler.toModel(jobResponse);
@@ -73,12 +78,12 @@ public class JobRestController {
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAuthority('COMPANY')")
-    @ResponseStatus(code = HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable Long id) {
+    public ResponseEntity<?> delete(@PathVariable Long id){
         var job = jobRepository.findById(id)
                 .orElseThrow(JobNotFoundException :: new);
 
         jobRepository.delete(job);
+        return ResponseEntity.noContent().build();
            }
 
 }

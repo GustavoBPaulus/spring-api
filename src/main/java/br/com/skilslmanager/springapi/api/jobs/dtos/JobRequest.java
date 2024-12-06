@@ -26,11 +26,7 @@ public class JobRequest {
     @NotEmpty
     @Size(min = 10, max = 255)
     private String description;
-
-    @NotEmpty
-    @Size(min = 1, max = 100)
-    private String company;
-
+    
     @NotEmpty
     @Size(min = 3, max = 100)
     private String location;

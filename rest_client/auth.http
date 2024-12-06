@@ -35,5 +35,5 @@ POST {{baseUrl}}/api/auth/refresh
 Content-Type: application/json
 
 {
-  "refreshToken": ""
+  "refreshToken": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJndXN0YXZvYnBhdWx1c0BnbWFpbC5jb20iLCJpYXQiOjE3MzM0Mzc1ODQsImV4cCI6MTczMzQ0NDc4NH0.9Kir1As5Xpa9-pCobsl9X13NStblRqsIIYbsHq8Lqxi89ud1M5RawIu6D1McQagt3CHpuiZIaVjQw_rNXO48nA"
 }

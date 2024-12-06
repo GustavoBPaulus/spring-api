@@ -7,15 +7,17 @@ GET {{baseUrl}}/api/skills/1
 
 POST {{baseUrl}}/api/skills
 Content-Type: application/json
-Authorization: Bearer token que pegar na rota de autenticação
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJnZXJlbmNpZXNldWRpbmhlaXJvQGdtYWlsLmNvbSIsImlhdCI6MTczMzQ0MzQzMiwiZXhwIjoxNzMzNDQ3MDMyfQ.FbsEayZtJqK0dWKuGGdWqWKrLwCXdrM_UcP_CrH4ZZzbrULyeLXUEzjEp9Mf9LbImdIpPUhKv_Mzb1xvLVrd4Q
+
 {
-    "name":"VUEJS"
+    "name":"PHP"
 }
 
 ###
 
 PUT  {{baseUrl}}/api/skills/1
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJnZXJlbmNpZXNldWRpbmhlaXJvQGdtYWlsLmNvbSIsImlhdCI6MTczMzQzNzkyMCwiZXhwIjoxNzMzNDQxNTIwfQ.N2CoofLL75y_AdZEt4GZsnmmZ4IKyHjXH_wMhgCbEy0V7Wicou0QQ7iYtDFojQNW2QvB6MwKTslmZd9FnYX-FQ
 
 {
     "name":"JAVA EDITADO"

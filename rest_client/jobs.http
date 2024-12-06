@@ -7,6 +7,7 @@ GET {{baseUrl}}/api/jobs/1
 
 POST {{baseUrl}}/api/jobs
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJnZXJlbmNpZXNldWRpbmhlaXJvQGdtYWlsLmNvbSIsImlhdCI6MTczMzQ0MzQzMiwiZXhwIjoxNzMzNDQ3MDMyfQ.FbsEayZtJqK0dWKuGGdWqWKrLwCXdrM_UcP_CrH4ZZzbrULyeLXUEzjEp9Mf9LbImdIpPUhKv_Mzb1xvLVrd4Q
 
 {
     "title":"Programador Java",
@@ -49,3 +50,8 @@ DELETE  {{baseUrl}}/api/jobs/2
 ###
 
 GET {{baseUrl}}/api/jobs/3/skills
+
+###
+
+POST {{baseUrl}}/api/jobs/1/apply
+Authorization:Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJndXN0YXZvYnBhdWx1c0BnbWFpbC5jb20iLCJpYXQiOjE3MzM0ODE4MjcsImV4cCI6MTczMzQ4NTQyN30.k9ZGKran9rlxKbMoaZExBYVeGxcCsRsf3qDxMKgKVFgGpcAnUvuOfQBus7Sagwh9c19ikld6DJvkQ_fk6Cz73A
