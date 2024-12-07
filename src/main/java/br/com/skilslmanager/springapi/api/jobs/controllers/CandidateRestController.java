@@ -1,29 +1,28 @@
 package br.com.skilslmanager.springapi.api.jobs.controllers;
 
-import br.com.skilslmanager.springapi.api.skills.dtos.SkillResponse;
 import br.com.skilslmanager.springapi.core.exceptions.JobNotFoundException;
-import br.com.skilslmanager.springapi.core.exceptions.SkillNotFoundException;
+import br.com.skilslmanager.springapi.core.permissions.JobsPermissions;
 import br.com.skilslmanager.springapi.core.repositories.JobRepository;
-import br.com.skilslmanager.springapi.core.services.auth.AuthenticatedUser;
+import br.com.skilslmanager.springapi.core.services.auth.SecurityService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.hateoas.EntityModel;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/jobs/{id}")
 public class CandidateRestController {
     private final JobRepository jobRepository;
+    private final SecurityService securityService;
 
     @PostMapping("/apply")
-    @PreAuthorize("hasAuthority('CANDIDATE')")
-    public ResponseEntity<?> apply(@PathVariable Long id, Authentication authentication) {
+    @JobsPermissions.isCandidate
+    public ResponseEntity<?> apply(@PathVariable Long id) {
         var job = jobRepository.findById(id).orElseThrow(JobNotFoundException :: new);
-        var authenticatedUser = (AuthenticatedUser) authentication.getPrincipal();
-        job.getCandidates().add(authenticatedUser.getUser());
+        job.getCandidates().add(securityService.getCurrentUser());
         jobRepository.save(job);
         return ResponseEntity.noContent().build();
     }

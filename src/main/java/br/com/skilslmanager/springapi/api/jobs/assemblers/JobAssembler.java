@@ -47,7 +47,7 @@ public class JobAssembler implements SimpleRepresentationModelAssembler<JobRespo
                 .withSelfRel()
                 .withType("GET");
 
-        var createLink = linkTo(methodOn(JobRestController.class).save(null, null))
+        var createLink = linkTo(methodOn(JobRestController.class).save(null))
                 .withRel("create")
                 .withType("POST");
 

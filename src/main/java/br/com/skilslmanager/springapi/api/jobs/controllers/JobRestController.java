@@ -4,11 +4,10 @@ import br.com.skilslmanager.springapi.api.jobs.assemblers.JobAssembler;
 import br.com.skilslmanager.springapi.api.jobs.dtos.JobRequest;
 import br.com.skilslmanager.springapi.api.jobs.dtos.JobResponse;
 import br.com.skilslmanager.springapi.api.jobs.mappers.JobMapper;
-import br.com.skilslmanager.springapi.api.skills.assemblers.SkillAssembler;
-import br.com.skilslmanager.springapi.api.skills.dtos.SkillResponse;
 import br.com.skilslmanager.springapi.core.exceptions.JobNotFoundException;
+import br.com.skilslmanager.springapi.core.permissions.JobsPermissions;
 import br.com.skilslmanager.springapi.core.repositories.JobRepository;
-import br.com.skilslmanager.springapi.core.services.auth.AuthenticatedUser;
+import br.com.skilslmanager.springapi.core.services.auth.SecurityService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
@@ -18,11 +17,7 @@ import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/jobs")
@@ -32,7 +27,7 @@ public class JobRestController {
     private final JobMapper jobMapper;
     private final JobAssembler jobAssembler;
     private final PagedResourcesAssembler<JobResponse> pagedResourcesAssembler;
-
+    private final SecurityService securityService;
 
 
     @GetMapping
@@ -53,19 +48,18 @@ public class JobRestController {
     }
 
     @PostMapping
-    @PreAuthorize("hasAuthority('COMPANY')")
+    @JobsPermissions.isCompany
     @ResponseStatus(code = HttpStatus.CREATED)
-    public EntityModel<JobResponse> save(@RequestBody @Valid JobRequest jobRequest, Authentication authentication) {
+    public EntityModel<JobResponse> save(@RequestBody @Valid JobRequest jobRequest) {
         var job = jobMapper.toJob(jobRequest);
-        var authenticatedUser = (AuthenticatedUser)authentication.getPrincipal();
-        job.setCompany(authenticatedUser.getUser());
+        job.setCompany(securityService.getCurrentUser());
         job = jobRepository.save(job);
         var jobResponse =  jobMapper.toJobResponse(job);
         return jobAssembler.toModel(jobResponse);
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('COMPANY')")
+   @JobsPermissions.isOwner
     public EntityModel<JobResponse> update(@RequestBody @Valid JobRequest jobRequest, @PathVariable Long id) {
         var job = jobRepository.findById(id)
                 .orElseThrow(JobNotFoundException :: new);
@@ -77,7 +71,7 @@ public class JobRestController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAuthority('COMPANY')")
+    @JobsPermissions.isOwner
     public ResponseEntity<?> delete(@PathVariable Long id){
         var job = jobRepository.findById(id)
                 .orElseThrow(JobNotFoundException :: new);

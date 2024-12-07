@@ -5,6 +5,7 @@ import br.com.skilslmanager.springapi.api.skills.dtos.SkillRequest;
 import br.com.skilslmanager.springapi.api.skills.dtos.SkillResponse;
 import br.com.skilslmanager.springapi.api.skills.mappers.SkillMapper;
 import br.com.skilslmanager.springapi.core.exceptions.SkillNotFoundException;
+import br.com.skilslmanager.springapi.core.permissions.JobsPermissions;
 import br.com.skilslmanager.springapi.core.repositories.SkillRepository;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -45,7 +46,7 @@ public class SkillRestController {
     }
 
     @PostMapping
-    @PreAuthorize("hasAuthority('COMPANY')")
+    @JobsPermissions.isCompany
     @ResponseStatus(HttpStatus.CREATED)
     public EntityModel<SkillResponse> save(@Valid @RequestBody SkillRequest skillRequest) {
         var skill = skillMapper.toSkill(skillRequest);
@@ -56,7 +57,7 @@ public class SkillRestController {
 
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('COMPANY')")
+    @JobsPermissions.isCompany
     public EntityModel<SkillResponse> update(@PathVariable Long id, @Valid @RequestBody SkillRequest skillRequest) {
         var skill = skillRepository.findById(id)
                 .orElseThrow(SkillNotFoundException::new);
@@ -68,7 +69,7 @@ public class SkillRestController {
 
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAuthority('COMPANY')")
+    @JobsPermissions.isCompany
     public ResponseEntity<?> delete(@PathVariable Long id) {
         var skill = skillRepository.findById(id)
                 .orElseThrow(SkillNotFoundException::new);
